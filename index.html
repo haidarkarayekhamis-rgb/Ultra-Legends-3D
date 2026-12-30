@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#071426">
+  <title>Ultra Legends 3D</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">UL</span><div><strong>ULTRA LEGENDS 3D</strong><small>BUILD YOUR FOOTBALL DYNASTY</small></div></div>
+    <div class="wallet">🪙 <span id="coinBalance">25,000</span> FC</div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR CLUB. YOUR LEGENDS. YOUR LEGACY.</p>
+          <h1>WELCOME TO<br><span>ULTRA LEGENDS</span></h1>
+          <p>Build your dream squad, sign football legends and take your club to the top.</p>
+          <button class="primary large" data-screen="matchSetup">PLAY MATCH</button>
+        </div>
+        <div class="hero-ball">⚽</div>
+      </div>
+      <div class="quick-grid">
+        <button class="tile" data-screen="marketScreen"><b>⇄</b><span>TRANSFER MARKET</span><small>Buy and sell players</small></button>
+        <button class="tile" data-screen="squadScreen"><b>♟</b><span>MY SQUAD</span><small>Manage your team</small></button>
+        <button class="tile" data-screen="competitionScreen"><b>🏆</b><span>COMPETITIONS</span><small>Chase the trophies</small></button>
+        <button class="tile" data-screen="modeScreen"><b>★</b><span>GAME MODES</span><small>Career and Ultimate Team</small></button>
+      </div>
+      <p class="notice">Prototype edition • Local progress is saved in this browser</p>
+    </section>
+
+    <section id="modeScreen" class="screen">
+      <div class="section-heading"><div><p class="eyebrow">CHOOSE YOUR JOURNEY</p><h2>GAME MODES</h2></div><button class="ghost" data-screen="homeScreen">← HOME</button></div>
+      <div class="mode-grid">
+        <article class="panel mode-card"><div class="mode-icon">🏟️</div><h3>Career + Manager Mode</h3><p>Lead your club through seasons, manage your squad and earn rewards from matches.</p><button class="primary" data-screen="matchSetup">START CAREER MATCH</button></article>
+        <article class="panel mode-card"><div class="mode-icon">🌟</div><h3>Ultimate Team</h3><p>Collect legends, build your strongest XI and improve your squad through transfers.</p><button class="primary" data-screen="marketScreen">BUILD MY ULTIMATE TEAM</button></article>
+      </div>
+    </section>
+
+    <section id="matchSetup" class="screen">
+      <div class="section-heading"><div><p class="eyebrow">KICK-OFF</p><h2>MATCH SETUP</h2></div><button class="ghost" data-screen="homeScreen">← HOME</button></div>
+      <div class="panel setup-panel">
+        <label>YOUR TEAM<select id="homeTeam"></select></label>
+        <label>OPPONENT<select id="awayTeam"></select></label>
+        <label>CAMERA VIEW<select id="cameraMode"><option value="broadcast">TV Broadcast</option><option value="player">Behind Player</option></select></label>
+        <label>YOUR CONTROLLED LEGEND<select id="controlledPlayer"></select></label>
+        <button id="startMatch" class="primary large full">START 3D MATCH</button>
+        <p class="muted">The 3D match is a playable prototype with simplified player models and computer-controlled opponents.</p>
+      </div>
+    </section>
+
+    <section id="matchScreen" class="screen match-screen">
+      <div class="match-toolbar"><button id="exitMatch" class="ghost">✕ EXIT</button><div id="matchScore" class="match-score">REAL MADRID 0 - 0 BARCELONA</div><button id="switchCamera" class="ghost">CAMERA: TV</button></div>
+      <div id="gameViewport"><div id="loading3d">Loading 3D stadium…</div></div>
+      <div class="match-controls">
+        <div id="joystick" class="joystick"><div id="stickKnob"></div></div>
+        <div class="action-controls"><button id="passBtn">PASS</button><button id="shootBtn" class="shoot">SHOOT</button><button id="sprintBtn">SPRINT</button></div>
+      </div>
+      <div class="match-help">Move with the joystick • WASD / arrow keys also work • Pass and shoot near the ball</div>
+    </section>
+
+    <section id="marketScreen" class="screen">
+      <div class="section-heading"><div><p class="eyebrow">SCOUT • SIGN • SELL</p><h2>TRANSFER MARKET</h2></div><button class="ghost" data-screen="homeScreen">← HOME</button></div>
+      <div class="market-tools"><input id="marketSearch" placeholder="Search players…"><select id="marketFilter"><option value="all">All positions</option><option>FW</option><option>MF</option><option>DF</option><option>GK</option></select></div>
+      <div id="marketList" class="player-grid"></div>
+    </section>
+
+    <section id="squadScreen" class="screen">
+      <div class="section-heading"><div><p class="eyebrow">YOUR CLUB</p><h2>SQUAD MANAGEMENT</h2></div><button class="ghost" data-screen="homeScreen">← HOME</button></div>
+      <div class="panel squad-summary"><div><small>CLUB</small><strong id="clubName">REAL MADRID</strong></div><div><small>FORMATION</small><strong>4-3-3</strong></div><div><small>SQUAD SIZE</small><strong id="squadCount">0</strong></div></div>
+      <div class="pitch-board"><div class="pitch-line"></div><div id="formation" class="formation"></div></div>
+      <h3 class="subheading">YOUR PLAYERS</h3><div id="squadList" class="squad-list"></div>
+    </section>
+
+    <section id="competitionScreen" class="screen">
+      <div class="section-heading"><div><p class="eyebrow">COMPETE FOR GLORY</p><h2>COMPETITIONS</h2></div><button class="ghost" data-screen="homeScreen">← HOME</button></div>
+      <div class="competition-list">
+        <article class="panel competition"><span>🏆</span><div><h3>Ultra Champions Cup</h3><p>Elite clubs • Knockout tournament</p></div><button class="primary competition-play" data-comp="Ultra Champions Cup">ENTER</button></article>
+        <article class="panel competition"><span>🥇</span><div><h3>Legends League</h3><p>League season • Earn coins every win</p></div><button class="primary competition-play" data-comp="Legends League">ENTER</button></article>
+        <article class="panel competition"><span>🌍</span><div><h3>International Masters</h3><p>National teams • Global challenge</p></div><button class="primary competition-play" data-comp="International Masters">ENTER</button></article>
+      </div>
+      <p id="competitionMessage" class="notice"></p>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

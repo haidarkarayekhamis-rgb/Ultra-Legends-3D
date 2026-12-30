@@ -1,0 +1,203 @@
+
+/* =====================================
+   ULTRA LEGENDS 3D - PREMIUM HOME DESIGN
+   ===================================== */
+
+:root {
+  --gold: #f5c94c;
+  --bg: #050d1b;
+  --panel: #10233b;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, #284c78 0%, transparent 48%),
+    linear-gradient(145deg, #050d1b, #0b1c32 65%, #050d1b);
+}
+
+/* Premium top navigation */
+.topbar {
+  background: rgba(3, 10, 22, .94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #f5c94c45;
+  box-shadow: 0 8px 30px #0007;
+}
+
+.brand-mark {
+  border-radius: 50%;
+  border: 2px solid #fff4c4;
+  box-shadow: 0 0 20px #f5c94c66;
+}
+
+/* Stadium hero */
+.hero {
+  min-height: 390px;
+  border: 1px solid #f5c94c55;
+  border-radius: 22px;
+  background:
+    linear-gradient(90deg, #061326 5%, #0b2545e8 55%, #07142688),
+    radial-gradient(ellipse at 75% 25%, #f5c94c55, transparent 45%),
+    linear-gradient(135deg, #163d64, #071426);
+  box-shadow: 0 20px 55px #0008;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 48px,
+      #ffffff08 49px 50px
+    ),
+    linear-gradient(180deg, #ffffff12, transparent 55%);
+  opacity: .8;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 65%;
+  height: 150px;
+  right: -5%;
+  bottom: -85px;
+  transform: perspective(250px) rotateX(28deg);
+  border: 2px solid #ffffff30;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff09 0 1px,
+    transparent 1px 50px
+  );
+  box-shadow: 0 -15px 70px #f5c94c22;
+}
+
+.hero-copy {
+  max-width: 620px;
+}
+
+.hero h1 {
+  text-shadow: 0 5px 25px #0009;
+  letter-spacing: -1px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 25px #f5c94c66;
+}
+
+.hero-ball {
+  filter:
+    drop-shadow(0 20px 25px #000b)
+    drop-shadow(0 0 30px #f5c94c44);
+  animation: ballFloat 4s ease-in-out infinite;
+}
+
+@keyframes ballFloat {
+  0%, 100% { transform: translateY(0) rotate(-18deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+/* Main play button */
+.primary {
+  background: linear-gradient(135deg, #fff0a8, #f5c94c, #bd841b);
+  color: #111827;
+  border: 1px solid #fff2b5;
+  box-shadow: 0 7px 22px #f5c94c35;
+  transition: .25s ease;
+}
+
+.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #f5c94c66;
+  filter: brightness(1.12);
+}
+
+.large {
+  animation: playGlow 2.5s infinite;
+}
+
+@keyframes playGlow {
+  0%, 100% { box-shadow: 0 0 12px #f5c94c33; }
+  50% { box-shadow: 0 0 27px #f5c94c88; }
+}
+
+/* Home menu cards */
+.quick-grid {
+  gap: 16px;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  background:
+    linear-gradient(145deg, #193653, #0a192c);
+  border: 1px solid #f5c94c35;
+  box-shadow: 0 12px 25px #0005;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  right: -35px;
+  bottom: -40px;
+  border: 1px solid #f5c94c35;
+  border-radius: 50%;
+  box-shadow: 0 0 35px #f5c94c18;
+}
+
+.tile:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px #0009, 0 0 18px #f5c94c22;
+}
+
+.tile b {
+  font-size: 32px;
+  text-shadow: 0 0 15px #f5c94c55;
+}
+
+/* Other game panels */
+.panel,
+.player-card {
+  border: 1px solid #f5c94c25;
+  box-shadow: 0 10px 25px #0004;
+}
+
+.section-heading h2 {
+  text-shadow: 0 3px 15px #0008;
+}
+
+.wallet {
+  border: 1px solid #f5c94c55;
+  box-shadow: 0 0 15px #f5c94c18;
+}
+
+/* Mobile improvements */
+@media(max-width:700px) {
+  .hero {
+    min-height: 320px;
+  }
+
+  .hero-ball {
+    right: -25px;
+    opacity: .3;
+  }
+
+  .tile {
+    min-height: 130px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
